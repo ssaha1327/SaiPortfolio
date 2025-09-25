@@ -91,6 +91,7 @@ additional_projects = [
         ]
     },
     {
+        "id": str(uuid.uuid4()),
         "title": "Value Stream Mapping - CAVA Food Preparation",
         "subtitle": "Reduced wait times and increased throughput during peak hours",
         "category": "process-improvement", 
