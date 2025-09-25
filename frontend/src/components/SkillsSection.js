@@ -100,15 +100,27 @@ const SkillsSection = ({ skills }) => {
               </div>
               <h4 className="font-semibold text-gray-900 mb-2">Lean Six Sigma</h4>
               <p className="text-gray-600 text-sm mb-4">Green Belt Certified</p>
-              <a
-                href="/downloads/lean-six-sigma-certificate.pdf"
-                download
-                className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors"
-                data-testid="lean-six-sigma-download"
-              >
-                <Download size={16} className="mr-2" />
-                Download Certificate
-              </a>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <a
+                  href="/downloads/lean-six-sigma-certificate.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-3 py-2 bg-green-100 text-green-700 text-xs rounded-lg hover:bg-green-200 transition-colors"
+                  data-testid="lean-six-sigma-preview"
+                >
+                  <ExternalLink size={14} className="mr-1" />
+                  Preview
+                </a>
+                <a
+                  href="/downloads/lean-six-sigma-certificate.pdf"
+                  download
+                  className="inline-flex items-center px-3 py-2 bg-green-600 text-white text-xs rounded-lg hover:bg-green-700 transition-colors"
+                  data-testid="lean-six-sigma-download"
+                >
+                  <Download size={14} className="mr-1" />
+                  Download
+                </a>
+              </div>
             </div>
 
             <div className="text-center bg-gray-50 p-6 rounded-lg hover:shadow-md transition-shadow">
