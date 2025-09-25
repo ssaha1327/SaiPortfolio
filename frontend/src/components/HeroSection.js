@@ -22,20 +22,45 @@ const HeroSection = ({ personalInfo }) => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
           <div className="space-y-8">
-            <div className="space-y-4">
+            <div className="space-y-6">
               <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight">
                 {personalInfo.name}
               </h1>
               <h2 className="text-xl lg:text-2xl text-blue-600 font-medium">
-                {personalInfo.title}
+                Data & Business Analyst | MBA Candidate
               </h2>
-              <p className="text-lg text-gray-700 leading-relaxed">
-                {personalInfo.tagline}
+              <p className="text-xl lg:text-2xl text-gray-700 leading-relaxed font-medium">
+                "Turning messy data into actionable business strategy"
               </p>
               <div className="flex items-center space-x-4 text-gray-600">
                 <span>{personalInfo.location}</span>
                 <span>•</span>
                 <span>{personalInfo.email}</span>
+                <span>•</span>
+                <span className="text-blue-600 font-medium">Open to Full-Time Opportunities</span>
+              </div>
+              
+              {/* Key Impact Metrics */}
+              <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg border">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Impact at a Glance</h3>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">15%</div>
+                    <div className="text-sm text-gray-600">Planning Error Reduction</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">$80K+</div>
+                    <div className="text-sm text-gray-600">Client Launch Value</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">40%</div>
+                    <div className="text-sm text-gray-600">ETL Efficiency Gain</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-orange-600">20%</div>
+                    <div className="text-sm text-gray-600">Cost Reduction</div>
+                  </div>
+                </div>
               </div>
             </div>
 
