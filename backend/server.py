@@ -343,6 +343,18 @@ async def track_download(artifact_id: str):
     await db.analytics.insert_one(tracking_data)
     return {"message": "Download tracked"}
 
+# Static files for downloads and images (must be before router)
+from pathlib import Path
+downloads_dir = ROOT_DIR / "downloads"
+images_dir = ROOT_DIR / "images"
+
+# Create directories if they don't exist
+downloads_dir.mkdir(exist_ok=True)
+images_dir.mkdir(exist_ok=True)
+
+app.mount("/downloads", StaticFiles(directory=str(downloads_dir)), name="downloads")
+app.mount("/images", StaticFiles(directory=str(images_dir)), name="images")
+
 # Include router in main app
 app.include_router(api_router)
 
@@ -354,18 +366,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Static files for downloads and images
-from pathlib import Path
-downloads_dir = ROOT_DIR / "downloads"
-images_dir = ROOT_DIR / "images"
-
-# Create directories if they don't exist
-downloads_dir.mkdir(exist_ok=True)
-images_dir.mkdir(exist_ok=True)
-
-app.mount("/downloads", StaticFiles(directory=str(downloads_dir)), name="downloads")
-app.mount("/images", StaticFiles(directory=str(images_dir)), name="images")
 
 # Configure logging
 logging.basicConfig(
