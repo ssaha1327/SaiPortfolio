@@ -3,20 +3,33 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Github, Star, Crown, Award, TrendingUp } from 'lucide-react';
 
 const ProjectsSection = ({ projects }) => {
+  const flagshipProjects = projects.filter(p => p.flagship);
+  const supportingProjects = projects.filter(p => !p.flagship);
+
   return (
     <section id="projects" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Featured Projects
+            Case Studies & Impact Stories
           </h2>
           <div className="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Showcasing impactful data analytics and business intelligence projects with quantifiable results.
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            Data-driven solutions that delivered measurable business impact across supply chain optimization, 
+            financial forecasting, and large-scale analytics. Each project showcases strategic decision-making 
+            under constraints.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        {/* Flagship Projects */}
+        <div className="mb-16">
+          <div className="flex items-center justify-center mb-8">
+            <Crown className="w-6 h-6 text-yellow-500 mr-3" />
+            <h3 className="text-2xl font-bold text-gray-900">Flagship Projects</h3>
+            <Crown className="w-6 h-6 text-yellow-500 ml-3" />
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-8 mb-8">
           {projects.map((project) => (
             <div
               key={project.id}
