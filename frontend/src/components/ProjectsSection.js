@@ -138,6 +138,55 @@ const ProjectsSection = ({ projects }) => {
             </div>
           ))}
         </div>
+        </div>
+
+        {/* Supporting Projects */}
+        {supportingProjects.length > 0 && (
+          <div className="mb-12">
+            <div className="flex items-center justify-center mb-8">
+              <Award className="w-5 h-5 text-blue-500 mr-3" />
+              <h3 className="text-xl font-semibold text-gray-900">Supporting Projects & Specialized Skills</h3>
+            </div>
+            
+            <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {supportingProjects.slice(0, 8).map((project) => (
+                <div
+                  key={project.id}
+                  className="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow group"
+                >
+                  <div className="mb-3">
+                    <h4 className="font-semibold text-gray-900 text-sm mb-1 group-hover:text-blue-600 transition-colors line-clamp-2">
+                      {project.title}
+                    </h4>
+                    <p className="text-xs text-gray-600 line-clamp-2">
+                      {project.subtitle}
+                    </p>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap gap-1">
+                      {project.tags.slice(0, 2).map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    
+                    <Link
+                      to={`/projects/${project.id}`}
+                      className="text-blue-600 hover:text-blue-700 text-xs font-medium"
+                    >
+                      View →
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="text-center">
           <Link
@@ -145,7 +194,7 @@ const ProjectsSection = ({ projects }) => {
             className="inline-flex items-center px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg"
             data-testid="view-all-projects-btn"
           >
-            View All Projects
+            View Complete Project Portfolio
             <ArrowRight size={20} className="ml-2" />
           </Link>
         </div>
