@@ -33,8 +33,15 @@ const ProjectsSection = ({ projects }) => {
           {flagshipProjects.map((project) => (
             <div
               key={project.id}
-              className="bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-lg transition-shadow group"
+              className="bg-white border-2 border-yellow-200 rounded-lg shadow-lg hover:shadow-xl transition-all group relative overflow-hidden"
             >
+              {/* Flagship Badge */}
+              <div className="absolute top-4 left-4 z-10">
+                <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold flex items-center">
+                  <Crown size={12} className="mr-1" />
+                  FLAGSHIP
+                </div>
+              </div>
               {/* Project Image */}
               <div className="relative overflow-hidden rounded-t-lg h-48">
                 <img
