@@ -26,6 +26,7 @@ additional_projects = [
         "github_link": "https://github.com/saikatsaha/spark-financial-analysis"
     },
     {
+        "id": str(uuid.uuid4()),
         "title": "Data Quality Framework with Informatica IDQ",
         "subtitle": "Reduced data errors and improved efficiency through automated data quality workflows",
         "category": "data-engineering",
