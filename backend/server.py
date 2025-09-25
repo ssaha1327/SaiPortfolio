@@ -326,7 +326,7 @@ async def submit_contact(contact: ContactSubmissionCreate):
 @api_router.get("/contact")
 async def get_contact_submissions():
     """Get all contact submissions (admin only)"""
-    submissions = await db.contact_submissions.find().to_list(100)
+    submissions = await db.contact_submissions.find({}, {"_id": 0}).to_list(100)
     return submissions
 
 @api_router.post("/analytics/download/{artifact_id}")
