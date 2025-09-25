@@ -23,15 +23,29 @@ const ProjectsSection = ({ projects }) => {
               className="bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-lg transition-shadow group"
             >
               {/* Project Image */}
-              <div className="relative overflow-hidden rounded-t-lg h-48 bg-gradient-to-br from-blue-100 to-indigo-200">
-                <div className="absolute inset-0 flex items-center justify-center">
+              <div className="relative overflow-hidden rounded-t-lg h-48">
+                <img
+                  src={project.thumbnail_image}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                  onError={(e) => {
+                    // Fallback to gradient with letter if image fails to load
+                    e.target.style.display = 'none';
+                    e.target.nextElementSibling.style.display = 'flex';
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-indigo-200 flex items-center justify-center" style={{display: 'none'}}>
                   <div className="text-4xl font-bold text-blue-600">
                     {project.category.charAt(0).toUpperCase()}
                   </div>
                 </div>
-                <div className="absolute top-4 right-4">
-                  <Star className="w-5 h-5 text-yellow-500 fill-current" />
-                </div>
+                {project.featured && (
+                  <div className="absolute top-4 right-4">
+                    <Star className="w-5 h-5 text-yellow-500 fill-current" />
+                  </div>
+                )}
+                {/* Overlay for better text readability */}
+                <div className="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
 
               {/* Project Content */}
