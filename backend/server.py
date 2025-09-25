@@ -204,9 +204,11 @@ async def initialize_portfolio_data():
         ]
     }
     
-    # Check if portfolio data exists
+    # Check if portfolio data exists, update it to reflect changes
     existing = await db.portfolio.find_one({"type": "main"})
-    if not existing:
+    if existing:
+        await db.portfolio.update_one({"type": "main"}, {"$set": {"data": portfolio_data}})
+    else:
         await db.portfolio.insert_one({"type": "main", "data": portfolio_data})
     
     # Initialize projects data
