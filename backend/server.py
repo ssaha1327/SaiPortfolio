@@ -294,6 +294,7 @@ async def initialize_portfolio_data():
             "subtitle": "Reduced transportation costs 15-20% across regions",
             "category": "optimization",
             "featured": True,
+            "flagship": True,
             "thumbnail_image": "https://images.unsplash.com/photo-1554769944-3138b076c38a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxsb2dpc3RpY3MlMjBvcHRpbWl6YXRpb258ZW58MHx8fHwxNzU4ODMxOTc1fDA&ixlib=rb-4.1.0&q=85",
             "hero_image": "https://images.unsplash.com/photo-1554769944-3138b076c38a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxsb2dpc3RpY3MlMjBvcHRpbWl6YXRpb258ZW58MHx8fHwxNzU4ODMxOTc1fDA&ixlib=rb-4.1.0&q=85",
             "problem": "ECO Goods operated with single-facility network causing high transport costs and underutilized capacity across regions.",
