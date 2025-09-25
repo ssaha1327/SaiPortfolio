@@ -158,15 +158,21 @@ const SkillsSection = ({ skills }) => {
               </div>
               <h4 className="font-semibold text-gray-900 mb-2">AWS Cloud Practitioner</h4>
               <p className="text-gray-600 text-sm mb-4">Cloud Computing Certification</p>
-              <a
-                href="/downloads/aws-cloud-practitioner-certificate.pdf"
-                download
-                className="inline-flex items-center px-4 py-2 bg-orange-600 text-white text-sm rounded-lg hover:bg-orange-700 transition-colors"
-                data-testid="aws-cloud-download"
-              >
-                <Download size={16} className="mr-2" />
-                Download Certificate
-              </a>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <span className="inline-flex items-center px-3 py-2 bg-orange-100 text-orange-700 text-xs rounded-lg opacity-50">
+                  <ExternalLink size={14} className="mr-1" />
+                  Preview (In Progress)
+                </span>
+                <a
+                  href="/downloads/aws-cloud-practitioner-certificate.txt"
+                  download
+                  className="inline-flex items-center px-3 py-2 bg-orange-600 text-white text-xs rounded-lg hover:bg-orange-700 transition-colors"
+                  data-testid="aws-cloud-download"
+                >
+                  <Download size={14} className="mr-1" />
+                  Info
+                </a>
+              </div>
             </div>
 
             <div className="text-center bg-gray-50 p-6 rounded-lg hover:shadow-md transition-shadow">
