@@ -353,8 +353,16 @@ app.add_middleware(
 )
 
 # Static files for downloads and images
-app.mount("/downloads", StaticFiles(directory="downloads"), name="downloads")
-app.mount("/images", StaticFiles(directory="images"), name="images")
+from pathlib import Path
+downloads_dir = ROOT_DIR / "downloads"
+images_dir = ROOT_DIR / "images"
+
+# Create directories if they don't exist
+downloads_dir.mkdir(exist_ok=True)
+images_dir.mkdir(exist_ok=True)
+
+app.mount("/downloads", StaticFiles(directory=str(downloads_dir)), name="downloads")
+app.mount("/images", StaticFiles(directory=str(images_dir)), name="images")
 
 # Configure logging
 logging.basicConfig(
