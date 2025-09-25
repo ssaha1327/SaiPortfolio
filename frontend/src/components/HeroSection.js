@@ -108,15 +108,19 @@ const HeroSection = ({ personalInfo }) => {
             </div>
           </div>
 
-          {/* Professional Photo Placeholder */}
+          {/* Professional Photo */}
           <div className="lg:order-first">
             <div className="relative">
-              <div className="w-80 h-80 mx-auto bg-gradient-to-br from-blue-100 to-indigo-200 rounded-full flex items-center justify-center shadow-2xl">
-                <div className="text-6xl font-bold text-blue-600">
-                  {personalInfo.name.split(' ').map(n => n[0]).join('')}
-                </div>
+              <div className="w-80 h-80 mx-auto rounded-full overflow-hidden shadow-2xl border-4 border-white">
+                <img
+                  src="/images/saikat-profile.jpg"
+                  alt="Saikat Saha - Professional Headshot"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
-              <div className="absolute -bottom-4 -right-4 bg-green-500 w-8 h-8 rounded-full border-4 border-white"></div>
+              <div className="absolute -bottom-4 -right-4 bg-green-500 w-8 h-8 rounded-full border-4 border-white flex items-center justify-center">
+                <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+              </div>
             </div>
           </div>
         </div>
