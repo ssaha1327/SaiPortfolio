@@ -261,6 +261,7 @@ async def initialize_portfolio_data():
             "github_link": "https://github.com/saikatsaha/supply-chain-optimization"
         },
         {
+            "id": str(uuid.uuid4()),
             "title": "VC Funding Analysis During Economic Downturn",
             "subtitle": "Identified sector & regional funding disparities (software +35% funding)",
             "category": "analytics",
