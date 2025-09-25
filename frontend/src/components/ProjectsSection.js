@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, Github, Star } from 'lucide-react';
+import { ArrowRight, ExternalLink, Github, Star, Crown, Award, TrendingUp } from 'lucide-react';
 
 const ProjectsSection = ({ projects }) => {
   return (
