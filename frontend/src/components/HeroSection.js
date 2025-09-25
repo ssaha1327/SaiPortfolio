@@ -51,13 +51,14 @@ const HeroSection = ({ personalInfo }) => {
               </button>
               
               <a
-                href="/downloads/saikat-saha-resume.pdf"
-                download
+                href="/downloads/saikat-saha-resume.html"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center px-6 py-3 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-900 transition-colors shadow-lg"
                 data-testid="download-cv-btn"
               >
                 <Download size={20} className="mr-2" />
-                Download CV
+                View/Download CV
               </a>
 
               <button
