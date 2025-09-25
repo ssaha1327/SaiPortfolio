@@ -239,6 +239,7 @@ async def initialize_portfolio_data():
             "privacy_note": "Original shipment data anonymized for confidentiality. Synthetic dataset provided for reproduction."
         },
         {
+            "id": str(uuid.uuid4()),
             "title": "Supply Chain Network Optimization",
             "subtitle": "Reduced transportation costs 15-20% across regions",
             "category": "optimization",
