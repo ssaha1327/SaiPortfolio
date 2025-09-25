@@ -47,6 +47,7 @@ additional_projects = [
         ]
     },
     {
+        "id": str(uuid.uuid4()),
         "title": "Credit Risk Analysis Dashboard",
         "subtitle": "Tableau dashboard identifying high-risk customer segments and optimizing loan policies",
         "category": "visualization",
