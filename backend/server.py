@@ -212,8 +212,52 @@ async def initialize_portfolio_data():
     else:
         await db.portfolio.insert_one({"type": "main", "data": portfolio_data})
     
-    # Initialize projects data
+    # Initialize projects data - SQL project at top as requested
     projects_data = [
+        {
+            "id": str(uuid.uuid4()),
+            "title": "Improving Fulfillment and Logistics Performance at Amazon",
+            "subtitle": "SQL database analysis identifying root causes of delays and cost optimization strategies",
+            "category": "sql-analytics",
+            "featured": True,
+            "thumbnail_image": "https://images.unsplash.com/photo-1590497008246-8f3634db768b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxsb2dpc3RpY3MlMjBvcHRpbWl6YXRpb258ZW58MHx8fHwxNzU4ODMxOTc1fDA&ixlib=rb-4.1.0&q=85",
+            "hero_image": "https://images.unsplash.com/photo-1590497008246-8f3634db768b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxsb2dpc3RpY3MlMjBvcHRpbWl6YXRpb258ZW58MHx8fHwxNzU4ODMxOTc1fDA&ixlib=rb-4.1.0&q=85",
+            "problem": "Amazon's advanced logistics network encountered challenges with order fulfillment delays and rising shipping costs, impacting customer satisfaction and increasing operational expenses across global operations.",
+            "approach": "Developed comprehensive relational database schema tracking customer orders, product details, and shipping outcomes. Created 20 complex SQL queries analyzing patterns across orders, regions, and shipping modes to identify root causes of delays and cost inefficiencies.",
+            "tools": ["SQL", "MySQL", "Database Design", "Data Analysis", "Relational Schema", "Query Optimization"],
+            "outcome": "Identified Western Europe, Central America, and Southern Europe as regions with maximum negative profit orders. Discovered Second Class shipping had highest delivery delays. Provided data-driven recommendations for logistics optimization, regional strategy improvements, and shipping mode selection.",
+            "what_learned": "Advanced SQL query development, database normalization techniques, and the critical importance of data-driven decision making in large-scale logistics operations.",
+            "tags": ["sql", "database", "logistics", "amazon", "fulfillment", "optimization", "data-analysis"],
+            "seo_keywords": ["SQL database design", "logistics optimization", "fulfillment analysis", "Amazon operations", "supply chain analytics"],
+            "artifacts": [
+                {"name": "Database Schema", "type": "screenshot", "url": "/images/amazon-database-schema.png", "description": "Complete relational database design with ER diagram"},
+                {"name": "SQL Query Portfolio", "type": "pdf", "url": "/downloads/amazon-sql-queries.pdf", "description": "All 20 SQL queries with explanations and results"},
+                {"name": "Management Recommendations", "type": "pdf", "url": "/downloads/amazon-logistics-recommendations.pdf", "description": "Comprehensive analysis and strategic recommendations"}
+            ],
+            "github_link": "https://github.com/saikatsaha/amazon-logistics-sql"
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "title": "VBA-Based Shake Ordering Solution for Iron-Bound GYM",
+            "subtitle": "Automated ordering system reducing wait times and streamlining operations",
+            "category": "automation",
+            "featured": False,
+            "thumbnail_image": "https://images.unsplash.com/photo-1593937505566-64f33d148915?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMGF1dG9tYXRpb258ZW58MHx8fHwxNzU4ODMxOTcwfDA&ixlib=rb-4.1.0&q=85",
+            "hero_image": "https://images.unsplash.com/photo-1593937505566-64f33d148915?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMGF1dG9tYXRpb258ZW58MHx8fHwxNzU4ODMxOTcwfDA&ixlib=rb-4.1.0&q=85",
+            "problem": "Iron-Bound Gym experienced significant wait times at their protein shake bar, causing customer dissatisfaction, operational bottlenecks, and reduced sales due to limited personnel and ordering inefficiencies.",
+            "approach": "Developed comprehensive VBA-based ordering system with intuitive user interface allowing pre-workout order placement. Created automated calculation system for 22 different shake options across 3 categories with add-ins and tax calculations. Implemented scheduling system for optimal resource allocation.",
+            "tools": ["Excel VBA", "User Interface Design", "Business Process Automation", "Database Management", "Report Generation"],
+            "outcome": "Streamlined ordering process enabling advance orders, reduced wait times and customer congestion. Generated comprehensive management reports including sales analysis, customer preferences, operational efficiency metrics, and automated tax calculations for regulatory compliance.",
+            "what_learned": "VBA programming for business automation, user interface design principles, and the importance of process optimization in small business operations.",
+            "tags": ["vba", "excel", "automation", "business-process", "user-interface", "operations"],
+            "seo_keywords": ["Excel VBA automation", "business process improvement", "ordering system", "gym management", "operational efficiency"],
+            "artifacts": [
+                {"name": "VBA Application Demo", "type": "screenshot", "url": "/images/vba-ordering-interface.png", "description": "User interface screenshots showing ordering process"},
+                {"name": "Management Reports", "type": "excel", "url": "/downloads/gym-management-reports.xlsx", "description": "Automated reporting system with sales and operational metrics"},
+                {"name": "VBA Source Code", "type": "zip", "url": "/downloads/ironbound-gym-vba.zip", "description": "Complete VBA project files and documentation"}
+            ],
+            "github_link": "https://github.com/saikatsaha/ironbound-gym-vba"
+        },
         {
             "id": str(uuid.uuid4()),
             "title": "Financial Forecasting & Market Analysis",
