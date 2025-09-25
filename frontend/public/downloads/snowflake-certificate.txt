@@ -1,0 +1,5 @@
+Snowflake Data Platform Certificate
+This certifies that Saikat Saha has successfully completed
+the Snowflake Data Platform certification program.
+Skills covered: Data Warehousing, Cloud Data Platform,
+SQL Analytics, Data Engineering
