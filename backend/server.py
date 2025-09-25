@@ -111,7 +111,7 @@ async def initialize_portfolio_data():
             "location": "Reno, NV",
             "phone": "+1-804-791-8050",
             "email": "ssaha@wm.edu",
-            "linkedin": "https://linkedin.com/in/saikatsaha",
+            "linkedin": "https://www.linkedin.com/in/saikat-saha14/",
             "github": "https://github.com/saikatsaha",
             "portfolio_url": "https://tinyurl.com/saikatport"
         },
