@@ -280,11 +280,20 @@ async def initialize_portfolio_data():
         }
     ]
     
-    # Check if projects exist
+    # Import additional projects
+    from additional_projects import additional_projects
+    
+    # Combine all projects
+    all_projects = projects_data + additional_projects
+    
+    # Check if projects exist, clear and rebuild to ensure latest data
     existing_projects = await db.projects.count_documents({})
-    if existing_projects == 0:
-        for project in projects_data:
-            await db.projects.insert_one(project)
+    if existing_projects > 0:
+        await db.projects.delete_many({})
+    
+    # Insert all projects
+    for project in all_projects:
+        await db.projects.insert_one(project)
 
 # API Routes
 @api_router.get("/")
