@@ -113,7 +113,7 @@ const HeroSection = ({ personalInfo }) => {
             <div className="relative">
               <div className="w-80 h-80 mx-auto rounded-full overflow-hidden shadow-2xl border-4 border-white">
                 <img
-                  src="/images/saikat-profile.jpg"
+                  src="/saikat-profile.jpg"
                   alt="Saikat Saha - Professional Headshot"
                   className="w-full h-full object-cover object-center"
                 />
