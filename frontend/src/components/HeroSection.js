@@ -111,16 +111,30 @@ const HeroSection = ({ personalInfo }) => {
           {/* Professional Photo */}
           <div className="lg:order-first">
             <div className="relative">
-              <div className="w-80 h-80 mx-auto rounded-full overflow-hidden shadow-2xl border-4 border-white">
+              {/* Subtle background glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-200 to-indigo-200 rounded-full blur-3xl opacity-30 scale-110"></div>
+              
+              <div className="relative w-80 h-80 mx-auto rounded-full overflow-hidden shadow-xl border-4 border-white/80 backdrop-blur-sm">
                 <img
                   src="/saikat-profile.jpg"
                   alt="Saikat Saha - Professional Headshot"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700 ease-out filter brightness-110 contrast-105"
+                  style={{
+                    filter: 'brightness(1.05) contrast(1.05) saturate(1.1)'
+                  }}
                 />
+                {/* Subtle overlay for enhanced depth */}
+                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/5 rounded-full"></div>
               </div>
-              <div className="absolute -bottom-4 -right-4 bg-green-500 w-8 h-8 rounded-full border-4 border-white flex items-center justify-center">
-                <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+              
+              {/* Enhanced status indicator */}
+              <div className="absolute -bottom-4 -right-4 bg-gradient-to-br from-green-400 to-green-600 w-10 h-10 rounded-full border-4 border-white shadow-lg flex items-center justify-center">
+                <div className="w-4 h-4 bg-green-300 rounded-full animate-pulse shadow-inner"></div>
               </div>
+              
+              {/* Subtle floating elements for visual interest */}
+              <div className="absolute top-8 -left-8 w-6 h-6 bg-blue-200 rounded-full opacity-60 animate-float"></div>
+              <div className="absolute bottom-12 -left-6 w-4 h-4 bg-indigo-200 rounded-full opacity-40 animate-float-delay"></div>
             </div>
           </div>
         </div>
