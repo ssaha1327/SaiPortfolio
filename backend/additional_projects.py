@@ -70,6 +70,7 @@ additional_projects = [
     },
     # Lean Six Sigma Projects
     {
+        "id": str(uuid.uuid4()),
         "title": "Pareto Analysis for Customer Complaints",
         "subtitle": "Identified top 5 issue categories causing ~80% of customer complaints",
         "category": "process-improvement",
