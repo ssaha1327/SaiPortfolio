@@ -1,8 +1,10 @@
 # Additional projects data for Saikat Saha's portfolio
+import uuid
 
 additional_projects = [
     # Data Projects
     {
+        "id": str(uuid.uuid4()),
         "title": "Financial Transactions Analysis with Apache Spark",
         "subtitle": "Identified high-spending customers and detected fraudulent transaction patterns",
         "category": "analytics", 
