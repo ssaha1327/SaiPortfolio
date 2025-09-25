@@ -7,7 +7,11 @@ import {
   Database, 
   TrendingUp,
   Zap,
-  Target
+  Target,
+  Download,
+  ExternalLink,
+  Users,
+  Calendar
 } from 'lucide-react';
 
 const SkillsSection = ({ skills }) => {
