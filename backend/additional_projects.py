@@ -112,6 +112,7 @@ additional_projects = [
         ]
     },
     {
+        "id": str(uuid.uuid4()),
         "title": "Root Cause Analysis - Medication Error Reduction",
         "subtitle": "Developed systematic approach to reduce wrong medicine administration errors",
         "category": "process-improvement",
