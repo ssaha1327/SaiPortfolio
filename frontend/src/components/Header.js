@@ -9,6 +9,7 @@ const Header = () => {
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Projects', href: '/projects' },
+    { name: 'Insights', href: '/blog' },
     { name: 'Resume', href: '#resume' },
     { name: 'Contact', href: '#contact' }
   ];
