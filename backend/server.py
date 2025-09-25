@@ -224,6 +224,7 @@ async def initialize_portfolio_data():
             "subtitle": "SQL database analysis identifying root causes of delays and cost optimization strategies",
             "category": "sql-analytics",
             "featured": True,
+            "flagship": True,
             "thumbnail_image": "https://images.unsplash.com/photo-1590497008246-8f3634db768b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxsb2dpc3RpY3MlMjBvcHRpbWl6YXRpb258ZW58MHx8fHwxNzU4ODMxOTc1fDA&ixlib=rb-4.1.0&q=85",
             "hero_image": "https://images.unsplash.com/photo-1590497008246-8f3634db768b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxsb2dpc3RpY3MlMjBvcHRpbWl6YXRpb258ZW58MHx8fHwxNzU4ODMxOTc1fDA&ixlib=rb-4.1.0&q=85",
             "problem": "Amazon's advanced logistics network encountered challenges with order fulfillment delays and rising shipping costs, impacting customer satisfaction and increasing operational expenses across global operations.",
