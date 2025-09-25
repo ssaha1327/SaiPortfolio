@@ -93,37 +93,107 @@ const SkillsSection = ({ skills }) => {
             Certifications & Achievements
           </h3>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="text-center">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="text-center bg-gray-50 p-6 rounded-lg hover:shadow-md transition-shadow">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 text-green-600 rounded-full mb-4">
                 <Target className="w-8 h-8" />
               </div>
               <h4 className="font-semibold text-gray-900 mb-2">Lean Six Sigma</h4>
-              <p className="text-gray-600 text-sm">Green Belt Certified</p>
+              <p className="text-gray-600 text-sm mb-4">Green Belt Certified</p>
+              <a
+                href="/downloads/lean-six-sigma-certificate.pdf"
+                download
+                className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors"
+                data-testid="lean-six-sigma-download"
+              >
+                <Download size={16} className="mr-2" />
+                Download Certificate
+              </a>
             </div>
 
-            <div className="text-center">
+            <div className="text-center bg-gray-50 p-6 rounded-lg hover:shadow-md transition-shadow">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mb-4">
                 <BarChart3 className="w-8 h-8" />
               </div>
               <h4 className="font-semibold text-gray-900 mb-2">Google Data Analytics</h4>
-              <p className="text-gray-600 text-sm">Professional Certificate</p>
+              <p className="text-gray-600 text-sm mb-4">Professional Certificate</p>
+              <a
+                href="/downloads/google-data-analytics-certificate.pdf"
+                download
+                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+                data-testid="google-analytics-download"
+              >
+                <Download size={16} className="mr-2" />
+                Download Certificate
+              </a>
             </div>
 
-            <div className="text-center">
+            <div className="text-center bg-gray-50 p-6 rounded-lg hover:shadow-md transition-shadow">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-orange-100 text-orange-600 rounded-full mb-4">
                 <Cloud className="w-8 h-8" />
               </div>
-              <h4 className="font-semibold text-gray-900 mb-2">AWS Cloud</h4>
-              <p className="text-gray-600 text-sm">Practitioner (Ongoing)</p>
+              <h4 className="font-semibold text-gray-900 mb-2">AWS Cloud Practitioner</h4>
+              <p className="text-gray-600 text-sm mb-4">Cloud Computing Certification</p>
+              <a
+                href="/downloads/aws-cloud-practitioner-certificate.pdf"
+                download
+                className="inline-flex items-center px-4 py-2 bg-orange-600 text-white text-sm rounded-lg hover:bg-orange-700 transition-colors"
+                data-testid="aws-cloud-download"
+              >
+                <Download size={16} className="mr-2" />
+                Download Certificate
+              </a>
             </div>
 
-            <div className="text-center">
+            <div className="text-center bg-gray-50 p-6 rounded-lg hover:shadow-md transition-shadow">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-purple-100 text-purple-600 rounded-full mb-4">
                 <Database className="w-8 h-8" />
               </div>
               <h4 className="font-semibold text-gray-900 mb-2">Snowflake</h4>
-              <p className="text-gray-600 text-sm">Data Platform Certified</p>
+              <p className="text-gray-600 text-sm mb-4">Data Platform Certified</p>
+              <a
+                href="/downloads/snowflake-certificate.pdf"
+                download
+                className="inline-flex items-center px-4 py-2 bg-purple-600 text-white text-sm rounded-lg hover:bg-purple-700 transition-colors"
+                data-testid="snowflake-download"
+              >
+                <Download size={16} className="mr-2" />
+                Download Certificate
+              </a>
+            </div>
+
+            <div className="text-center bg-gray-50 p-6 rounded-lg hover:shadow-md transition-shadow">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-red-100 text-red-600 rounded-full mb-4">
+                <Users className="w-8 h-8" />
+              </div>
+              <h4 className="font-semibold text-gray-900 mb-2">HubSpot</h4>
+              <p className="text-gray-600 text-sm mb-4">Marketing & Sales Certification</p>
+              <a
+                href="/downloads/hubspot-certificate.pdf"
+                download
+                className="inline-flex items-center px-4 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors"
+                data-testid="hubspot-download"
+              >
+                <Download size={16} className="mr-2" />
+                Download Certificate
+              </a>
+            </div>
+
+            <div className="text-center bg-gray-50 p-6 rounded-lg hover:shadow-md transition-shadow">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full mb-4">
+                <Calendar className="w-8 h-8" />
+              </div>
+              <h4 className="font-semibold text-gray-900 mb-2">Project Management</h4>
+              <p className="text-gray-600 text-sm mb-4">Professional Certificate</p>
+              <a
+                href="/downloads/project-management-certificate.pdf"
+                download
+                className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition-colors"
+                data-testid="project-management-download"
+              >
+                <Download size={16} className="mr-2" />
+                Download Certificate
+              </a>
             </div>
           </div>
         </div>
