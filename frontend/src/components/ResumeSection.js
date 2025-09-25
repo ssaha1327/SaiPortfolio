@@ -19,13 +19,14 @@ const ResumeSection = () => {
           {/* Resume Actions */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             <a
-              href="/downloads/saikat-saha-resume.pdf"
-              download
+              href="/downloads/saikat-saha-resume.html"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg"
               data-testid="download-resume-btn"
             >
               <Download size={20} className="mr-2" />
-              Download PDF Resume
+              View/Download Resume
             </a>
             
             <a
