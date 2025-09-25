@@ -181,7 +181,7 @@ const ProjectDetailPage = () => {
             {/* Approach */}
             <section className="bg-white p-8 rounded-lg shadow-md">
               <div className="flex items-center mb-4">
-                <Tool className="w-6 h-6 text-blue-600 mr-3" />
+                <Settings className="w-6 h-6 text-blue-600 mr-3" />
                 <h2 className="text-2xl font-bold text-gray-900">Approach & Methodology</h2>
               </div>
               <p className="text-gray-700 text-lg leading-relaxed">{project.approach}</p>
