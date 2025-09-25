@@ -269,6 +269,7 @@ async def initialize_portfolio_data():
             "subtitle": "Forecasts within ±5% of actuals; reduced planning errors by 15%",
             "category": "forecasting",
             "featured": True,
+            "flagship": True,
             "thumbnail_image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxkYXRhJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc1ODgzMDg5MHww&ixlib=rb-4.1.0&q=85",
             "hero_image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxkYXRhJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc1ODgzMDg5MHww&ixlib=rb-4.10&q=85",
             "problem": "6-month forecasting lag and seasonality blind spots causing inventory misallocation at Sumitomo Drive Technologies.",
