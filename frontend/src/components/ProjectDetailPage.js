@@ -9,7 +9,7 @@ import {
   Eye, 
   Calendar,
   Tag,
-  Tool,
+  Settings,
   Target,
   Lightbulb,
   AlertTriangle,
