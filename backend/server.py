@@ -215,6 +215,7 @@ async def initialize_portfolio_data():
     # Initialize projects data
     projects_data = [
         {
+            "id": str(uuid.uuid4()),
             "title": "Financial Forecasting & Market Analysis",
             "subtitle": "Forecasts within ±5% of actuals; reduced planning errors by 15%",
             "category": "forecasting",
