@@ -133,6 +133,10 @@ async def initialize_portfolio_data():
             {
                 "category": "Cloud & Data Systems",
                 "skills": ["AWS Cloud Practitioner", "Snowflake", "MongoDB", "Informatica IDQ", "Google Analytics"]
+            },
+            {
+                "category": "Marketing & Management",
+                "skills": ["HubSpot Marketing & Sales", "Project Management Professional", "CRM Management", "Agile Methodology", "Team Leadership"]
             }
         ],
         "experience": [
