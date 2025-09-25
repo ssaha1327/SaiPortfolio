@@ -62,7 +62,7 @@ const ResumeSection = () => {
                 <span>•</span>
                 <span>ssaha@wm.edu</span>
                 <span>•</span>
-                <a href="https://linkedin.com/in/saikatsaha" className="text-blue-600 hover:underline">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/saikat-saha14/" className="text-blue-600 hover:underline">LinkedIn</a>
               </div>
             </div>
 
