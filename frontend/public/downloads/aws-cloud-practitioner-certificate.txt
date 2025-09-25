@@ -1,5 +1,3 @@
-AWS Certified Cloud Practitioner
-This certifies that Saikat Saha has successfully completed
-the AWS Cloud Practitioner certification program.
-Skills covered: Cloud Computing, AWS Services,
-Security, Pricing, Architecture
+AWS Cloud Practitioner Certificate - In Progress
+This certificate will be available upon completion of the AWS Cloud Practitioner certification exam.
+Expected completion: Q1 2025
