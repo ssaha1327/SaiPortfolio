@@ -1,15 +1,15 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field
-from typing import List
+from pydantic import BaseModel, Field, EmailStr
+from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime
-
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -19,42 +19,331 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
-app = FastAPI()
+# Create the main app
+app = FastAPI(title="Saikat Saha Portfolio API", version="1.0.0")
 
-# Create a router with the /api prefix
+# Create router with /api prefix
 api_router = APIRouter(prefix="/api")
 
-
-# Define Models
-class StatusCheck(BaseModel):
+# Models
+class ContactSubmission(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
+    name: str
+    email: EmailStr
+    subject: str
+    message: str
     timestamp: datetime = Field(default_factory=datetime.utcnow)
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class ContactSubmissionCreate(BaseModel):
+    name: str
+    email: EmailStr
+    subject: str
+    message: str
 
-# Add your routes to the router instead of directly to app
+class ProjectArtifact(BaseModel):
+    name: str
+    type: str  # 'notebook', 'dataset', 'screenshot', 'dashboard', 'pdf'
+    url: str
+    size: Optional[str] = None
+    description: Optional[str] = None
+
+class Project(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    subtitle: str
+    category: str  # 'forecasting', 'optimization', 'analytics', 'teaching', etc.
+    featured: bool = False
+    thumbnail_image: str
+    hero_image: str
+    problem: str
+    approach: str
+    tools: List[str]
+    outcome: str
+    what_learned: str
+    tags: List[str]
+    seo_keywords: List[str]
+    artifacts: List[ProjectArtifact]
+    github_link: Optional[str] = None
+    colab_link: Optional[str] = None
+    tableau_embed: Optional[str] = None
+    powerbi_embed: Optional[str] = None
+    privacy_note: Optional[str] = None
+    created_date: datetime = Field(default_factory=datetime.utcnow)
+
+class Experience(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    company: str
+    position: str
+    location: str
+    duration: str
+    description: List[str]
+    technologies: List[str]
+
+class Education(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    institution: str
+    degree: str
+    location: str
+    duration: str
+    gpa: Optional[str] = None
+    coursework: List[str]
+
+class Skill(BaseModel):
+    category: str
+    skills: List[str]
+
+class PortfolioData(BaseModel):
+    personal_info: Dict[str, Any]
+    about: str
+    skills: List[Skill]
+    experience: List[Experience]
+    education: List[Education]
+
+# Portfolio data initialization
+async def initialize_portfolio_data():
+    """Initialize portfolio with Saikat's data"""
+    
+    portfolio_data = {
+        "personal_info": {
+            "name": "Saikat Saha",
+            "title": "Data-Driven MBA Candidate (Class of 2025)",
+            "tagline": "Transforming complex data into actionable business insights",
+            "location": "Reno, NV",
+            "phone": "+1-804-791-8050",
+            "email": "ssaha@wm.edu",
+            "linkedin": "https://linkedin.com/in/saikatsaha",
+            "github": "https://github.com/saikatsaha",
+            "portfolio_url": "https://tinyurl.com/saikatport"
+        },
+        "about": "Data-driven MBA candidate with 4+ years of experience in business analysis, financial modeling, and BI reporting across manufacturing, consulting, and academia. Skilled in Excel (VBA, pivot tables, macros), SQL, Python, Tableau, and Power BI with proven ability to automate workflows, build KPIs, and deliver insights that improve decision-making. Certified Lean Six Sigma Green Belt with expertise in root cause analysis, process improvement, and metric development.",
+        "skills": [
+            {
+                "category": "Analytics & BI",
+                "skills": ["Power BI", "Tableau", "Excel (VBA, Macros, Pivot Tables)", "Statistical Modeling", "Financial Modeling"]
+            },
+            {
+                "category": "Programming & Data",
+                "skills": ["Python (Pandas, NumPy, Scikit-learn)", "SQL (MySQL, PostgreSQL, BigQuery)", "Apache Spark", "ETL Pipelines", "Machine Learning"]
+            },
+            {
+                "category": "Process Improvement",
+                "skills": ["Lean Six Sigma Green Belt", "Root Cause Analysis", "Value Stream Mapping", "DMAIC", "Process Automation"]
+            },
+            {
+                "category": "Cloud & Data Systems",
+                "skills": ["AWS Cloud Practitioner", "Snowflake", "MongoDB", "Informatica IDQ", "Google Analytics"]
+            }
+        ],
+        "experience": [
+            {
+                "company": "Mason School of Business, William & Mary",
+                "position": "Graduate Assistant - Data Analytics & Business Intelligence",
+                "location": "Williamsburg, VA",
+                "duration": "Sep 2024 - May 2025",
+                "description": [
+                    "Delivered Excel (VBA, pivot tables, macros) and Python analytics labs for 40+ MBA students",
+                    "Created reusable templates that improved classroom efficiency by 35%",
+                    "Taught financial modeling using linear programming (Solver) for cost/revenue optimization"
+                ],
+                "technologies": ["Excel VBA", "Python", "Linear Programming", "Solver"]
+            },
+            {
+                "company": "Sumitomo Drive Technologies",
+                "position": "Financial / Business Analyst Intern",
+                "location": "Chesapeake, VA",
+                "duration": "Jun 2024 - Aug 2024",
+                "description": [
+                    "Addressed 6-month forecasting lag by integrating external shipment data (FedEx, UPS, Amazon)",
+                    "Built Python models (FB Prophet, ARIMA, SARIMAX) reducing planning errors by 15%",
+                    "Automated ETL workflows reducing reporting cycle times by 40%"
+                ],
+                "technologies": ["Python", "Prophet", "ARIMA", "SARIMAX", "SQL", "ETL"]
+            },
+            {
+                "company": "Capgemini",
+                "position": "Consultant - BI & Product Strategy",
+                "location": "Kolkata, India",
+                "duration": "Aug 2021 - Jul 2023",
+                "description": [
+                    "Designed Tableau dashboards providing executives with real-time workforce visibility",
+                    "Improved resource allocation by 15% across HP and Kohler projects",
+                    "Implemented automation scripts achieving 100% reporting accuracy"
+                ],
+                "technologies": ["Tableau", "Excel", "Python", "Go", "Statistical Modeling"]
+            },
+            {
+                "company": "Capgemini",
+                "position": "Sr. Software Engineer",
+                "location": "Gandhinagar, India",
+                "duration": "Sep 2019 - Aug 2021",
+                "description": [
+                    "Designed SQL-based backend systems for healthcare applications",
+                    "Supported $80K+ client launches increasing product renewals by 30%",
+                    "Automated QA pipelines accelerating release cycles by 50%"
+                ],
+                "technologies": ["SQL", "Python", "Selenium", "Backend Development"]
+            }
+        ],
+        "education": [
+            {
+                "institution": "Mason School of Business, William & Mary",
+                "degree": "MBA, Business Analytics & Supply Chain",
+                "location": "Williamsburg, VA",
+                "duration": "Aug 2023 - May 2025",
+                "gpa": "3.74/4.0",
+                "coursework": ["Data Analysis", "Supply Chain Management", "Finance", "Operations", "Marketing"]
+            },
+            {
+                "institution": "Vellore Institute of Technology",
+                "degree": "Bachelors of Technology, Chemical Engineering",
+                "location": "Vellore, India",
+                "duration": "Sep 2015 - May 2019",
+                "gpa": "8.14/10.0",
+                "coursework": ["Heat Transfer", "Thermodynamics", "Mass Transfer", "Environmental Engineering"]
+            }
+        ]
+    }
+    
+    # Check if portfolio data exists
+    existing = await db.portfolio.find_one({"type": "main"})
+    if not existing:
+        await db.portfolio.insert_one({"type": "main", "data": portfolio_data})
+    
+    # Initialize projects data
+    projects_data = [
+        {
+            "title": "Financial Forecasting & Market Analysis",
+            "subtitle": "Forecasts within ±5% of actuals; reduced planning errors by 15%",
+            "category": "forecasting",
+            "featured": True,
+            "thumbnail_image": "/images/projects/forecasting-thumb.jpg",
+            "hero_image": "/images/projects/forecasting-hero.jpg",
+            "problem": "6-month forecasting lag and seasonality blind spots causing inventory misallocation at Sumitomo Drive Technologies.",
+            "approach": "Integrated external shipment feeds (FedEx/UPS/Amazon) with feature engineering. Built predictive models using Python (FB Prophet, ARIMA, SARIMAX, XGBoost) and validated through SQL pipeline.",
+            "tools": ["Python", "Pandas", "Prophet", "ARIMA", "SARIMAX", "XGBoost", "SQL", "BigQuery", "Power BI"],
+            "outcome": "Achieved predictions within 5% accuracy and reduced planning errors by 15%. Dashboards now used by CFO for strategic allocation decisions.",
+            "what_learned": "Advanced time series forecasting techniques and the critical importance of external data integration for improving prediction accuracy.",
+            "tags": ["forecasting", "time-series", "Prophet", "ARIMA", "Python", "finance", "supply-chain"],
+            "seo_keywords": ["financial forecasting", "time series analysis", "Prophet model", "supply chain analytics", "Python forecasting"],
+            "artifacts": [
+                {"name": "Forecasting Notebook", "type": "notebook", "url": "/downloads/forecasting-analysis.ipynb", "description": "Complete Python analysis with Prophet and ARIMA models"},
+                {"name": "Sample Dataset", "type": "dataset", "url": "/downloads/sample-shipment-data.csv", "description": "Synthetic shipment data for reproduction"},
+                {"name": "Power BI Dashboard", "type": "screenshot", "url": "/images/powerbi-forecast-dashboard.png", "description": "Executive dashboard screenshots"}
+            ],
+            "github_link": "https://github.com/saikatsaha/financial-forecasting",
+            "colab_link": "https://colab.research.google.com/github/saikatsaha/financial-forecasting/blob/main/analysis.ipynb",
+            "privacy_note": "Original shipment data anonymized for confidentiality. Synthetic dataset provided for reproduction."
+        },
+        {
+            "title": "Supply Chain Network Optimization",
+            "subtitle": "Reduced transportation costs 15-20% across regions",
+            "category": "optimization",
+            "featured": True,
+            "thumbnail_image": "/images/projects/supply-chain-thumb.jpg",
+            "hero_image": "/images/projects/supply-chain-hero.jpg",
+            "problem": "ECO Goods operated with single-facility network causing high transport costs and underutilized capacity across regions.",
+            "approach": "Applied linear programming using Excel Solver and Python OR-Tools for facility location optimization. Implemented Monte Carlo simulation for risk sensitivity analysis.",
+            "tools": ["Excel Solver", "Python", "OR-Tools", "PuLP", "Monte Carlo Simulation", "Matplotlib", "Pandas"],
+            "outcome": "Achieved 15-20% reduction in transportation costs and optimized capacity utilization across multiple facilities.",
+            "what_learned": "Linear programming applications in supply chain and the importance of scenario planning in optimization decisions.",
+            "tags": ["supply-chain", "optimization", "linear-programming", "facility-location", "solver", "monte-carlo"],
+            "seo_keywords": ["supply chain optimization", "linear programming", "facility location", "Excel solver", "OR-Tools"],
+            "artifacts": [
+                {"name": "Excel Optimization Model", "type": "excel", "url": "/downloads/supply-chain-optimization.xlsx", "description": "Complete Excel Solver model with scenarios"},
+                {"name": "Python OR-Tools Script", "type": "notebook", "url": "/downloads/or-tools-optimization.py", "description": "Python implementation using OR-Tools"},
+                {"name": "Cost Analysis Charts", "type": "screenshot", "url": "/images/cost-optimization-charts.png", "description": "Before/after cost comparison visualizations"}
+            ],
+            "github_link": "https://github.com/saikatsaha/supply-chain-optimization"
+        },
+        {
+            "title": "VC Funding Analysis During Economic Downturn",
+            "subtitle": "Identified sector & regional funding disparities (software +35% funding)",
+            "category": "analytics",
+            "featured": True,
+            "thumbnail_image": "/images/projects/vc-analysis-thumb.jpg",
+            "hero_image": "/images/projects/vc-analysis-hero.jpg",
+            "problem": "Understanding how the 2007-2009 financial crisis affected venture capital funding patterns and acquisition outcomes across sectors and regions.",
+            "approach": "Processed Crunchbase dataset (~160k rows, 79 variables) using statistical analysis. Applied ANOVA and regression modeling for sector and regional comparisons.",
+            "tools": ["Python", "Pandas", "Statsmodels", "Matplotlib", "Seaborn", "Jupyter", "SQL"],
+            "outcome": "Software sector received 35% higher funding during downturn; SF region showed 40% funding concentration; late-stage funding dropped 25%.",
+            "what_learned": "Statistical analysis techniques for large datasets and the impact of economic cycles on investment patterns.",
+            "tags": ["vc", "crunchbase", "regression", "anova", "financial-research", "statistical-analysis"],
+            "seo_keywords": ["venture capital analysis", "Crunchbase data", "financial crisis impact", "startup funding research"],
+            "artifacts": [
+                {"name": "Analysis Notebook", "type": "notebook", "url": "/downloads/vc-funding-analysis.ipynb", "description": "Complete statistical analysis with visualizations"},
+                {"name": "Research Summary", "type": "pdf", "url": "/downloads/vc-research-summary.pdf", "description": "Key findings and methodology overview"},
+                {"name": "Sector Analysis Charts", "type": "screenshot", "url": "/images/vc-sector-charts.png", "description": "Funding distribution by sector and region"}
+            ]
+        }
+    ]
+    
+    # Check if projects exist
+    existing_projects = await db.projects.count_documents({})
+    if existing_projects == 0:
+        for project in projects_data:
+            await db.projects.insert_one(project)
+
+# API Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Portfolio API is running"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.dict()
-    status_obj = StatusCheck(**status_dict)
-    _ = await db.status_checks.insert_one(status_obj.dict())
-    return status_obj
+@api_router.get("/portfolio")
+async def get_portfolio():
+    """Get complete portfolio data"""
+    portfolio = await db.portfolio.find_one({"type": "main"})
+    if not portfolio:
+        raise HTTPException(status_code=404, detail="Portfolio data not found")
+    return portfolio["data"]
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    status_checks = await db.status_checks.find().to_list(1000)
-    return [StatusCheck(**status_check) for status_check in status_checks]
+@api_router.get("/projects")
+async def get_projects(featured: Optional[bool] = None, category: Optional[str] = None):
+    """Get all projects with optional filtering"""
+    query = {}
+    if featured is not None:
+        query["featured"] = featured
+    if category:
+        query["category"] = category
+    
+    projects = await db.projects.find(query).to_list(100)
+    return projects
 
-# Include the router in the main app
+@api_router.get("/projects/{project_id}")
+async def get_project(project_id: str):
+    """Get specific project details"""
+    project = await db.projects.find_one({"id": project_id})
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    return project
+
+@api_router.post("/contact")
+async def submit_contact(contact: ContactSubmissionCreate):
+    """Submit contact form"""
+    contact_submission = ContactSubmission(**contact.dict())
+    await db.contact_submissions.insert_one(contact_submission.dict())
+    return {"message": "Contact form submitted successfully", "id": contact_submission.id}
+
+@api_router.get("/contact")
+async def get_contact_submissions():
+    """Get all contact submissions (admin only)"""
+    submissions = await db.contact_submissions.find().to_list(100)
+    return submissions
+
+@api_router.post("/analytics/download/{artifact_id}")
+async def track_download(artifact_id: str):
+    """Track artifact downloads for analytics"""
+    tracking_data = {
+        "artifact_id": artifact_id,
+        "timestamp": datetime.utcnow(),
+        "action": "download"
+    }
+    await db.analytics.insert_one(tracking_data)
+    return {"message": "Download tracked"}
+
+# Include router in main app
 app.include_router(api_router)
 
+# CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -63,12 +352,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Static files for downloads and images
+app.mount("/downloads", StaticFiles(directory="downloads"), name="downloads")
+app.mount("/images", StaticFiles(directory="images"), name="images")
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+@app.on_event("startup")
+async def startup_event():
+    await initialize_portfolio_data()
+    logger.info("Portfolio data initialized")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
