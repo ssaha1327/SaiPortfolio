@@ -5,6 +5,7 @@ import AboutSection from './AboutSection';
 import ExperienceSection from './ExperienceSection';
 import ProjectsSection from './ProjectsSection';
 import SkillsSection from './SkillsSection';
+import TestimonialsSection from './TestimonialsSection';
 import ResumeSection from './ResumeSection';
 import ContactSection from './ContactSection';
 
