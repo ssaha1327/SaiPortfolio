@@ -14,7 +14,7 @@ const ProjectsPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedTool, setSelectedTool] = useState('all');
 
-  const categories = ['all', 'forecasting', 'optimization', 'analytics', 'data-engineering', 'visualization', 'process-improvement'];
+  const categories = ['all', 'sql-analytics', 'automation', 'forecasting', 'optimization', 'analytics', 'data-engineering', 'visualization', 'process-improvement'];
   const tools = ['all', 'Python', 'SQL', 'Tableau', 'Excel', 'Power BI', 'Spark', 'R'];
 
   useEffect(() => {
