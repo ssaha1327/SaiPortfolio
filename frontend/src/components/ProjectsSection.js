@@ -30,7 +30,7 @@ const ProjectsSection = ({ projects }) => {
           </div>
           
           <div className="grid md:grid-cols-2 gap-8 mb-8">
-          {projects.map((project) => (
+          {flagshipProjects.map((project) => (
             <div
               key={project.id}
               className="bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-lg transition-shadow group"
