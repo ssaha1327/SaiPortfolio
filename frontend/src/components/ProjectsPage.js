@@ -170,24 +170,36 @@ const ProjectsPage = () => {
               data-testid={`project-card-${project.id}`}
             >
               {/* Project Image */}
-              <div className="relative overflow-hidden rounded-t-lg h-48 bg-gradient-to-br from-blue-100 to-indigo-200">
-                <div className="absolute inset-0 flex items-center justify-center">
+              <div className="relative overflow-hidden rounded-t-lg h-48">
+                <img
+                  src={project.thumbnail_image}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                  onError={(e) => {
+                    // Fallback to gradient with letter if image fails to load
+                    e.target.style.display = 'none';
+                    e.target.nextElementSibling.style.display = 'flex';
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-indigo-200 flex items-center justify-center" style={{display: 'none'}}>
                   <div className="text-4xl font-bold text-blue-600">
                     {project.category.charAt(0).toUpperCase()}
                   </div>
                 </div>
                 {project.featured && (
-                  <div className="absolute top-4 right-4">
-                    <Star className="w-5 h-5 text-yellow-500 fill-current" />
+                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-1">
+                    <Star className="w-4 h-4 text-yellow-500 fill-current" />
                   </div>
                 )}
                 {project.privacy_note && (
                   <div className="absolute top-4 left-4">
-                    <div className="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">
+                    <div className="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded backdrop-blur-sm bg-white/90">
                       Synthetic Data
                     </div>
                   </div>
                 )}
+                {/* Overlay for better badge visibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
               </div>
 
               {/* Project Content */}
