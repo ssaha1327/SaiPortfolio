@@ -1,0 +1,5 @@
+Google Data Analytics Professional Certificate
+This certifies that Saikat Saha has successfully completed
+the Google Data Analytics Professional Certificate program.
+Skills covered: Data Analysis, Statistical Analysis,
+Data Visualization, SQL, Tableau, R Programming
