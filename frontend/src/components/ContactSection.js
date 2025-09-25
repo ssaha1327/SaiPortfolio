@@ -101,7 +101,7 @@ const ContactSection = () => {
               </p>
               <div className="flex space-x-4">
                 <a
-                  href="https://linkedin.com/in/saikatsaha"
+                  href="https://www.linkedin.com/in/saikat-saha14/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:text-blue-700 transition-colors text-sm font-medium"
