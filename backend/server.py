@@ -305,7 +305,7 @@ async def get_projects(featured: Optional[bool] = None, category: Optional[str] 
     if category:
         query["category"] = category
     
-    projects = await db.projects.find(query).to_list(100)
+    projects = await db.projects.find(query, {"_id": 0}).to_list(100)
     return projects
 
 @api_router.get("/projects/{project_id}")
