@@ -101,3 +101,61 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Simplify project detail pages by removing 'view code' buttons, consolidating download/preview buttons, removing 'project artifacts' sections, and eliminating 'steps to reproduce' from all projects."
+
+backend:
+  - task: "Project detail data serving"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Backend API endpoints are serving project data correctly. No changes needed for simplification."
+
+frontend:
+  - task: "Remove view code buttons from project detail pages"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/ProjectDetailPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Successfully removed View Code and Open in Colab buttons from hero section. Consolidated to single View Project button."
+  
+  - task: "Consolidate download/preview buttons"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/ProjectDetailPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Consolidated to single 'View Project' button in dedicated section. Changed button text and icons to be more generic."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: true
+
+test_plan:
+  current_focus:
+    - "Remove view code buttons from project detail pages"
+    - "Consolidate download/preview buttons"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Successfully simplified ProjectDetailPage.js by removing multiple action buttons from hero section and consolidating to single 'View Project' button. Ready for frontend testing to verify UI changes work correctly."
