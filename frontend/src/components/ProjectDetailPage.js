@@ -238,45 +238,35 @@ const ProjectDetailPage = () => {
               </section>
             )}
 
-            {/* Artifacts & Downloads */}
-            {project.artifacts && project.artifacts.length > 0 && (
-              <section className="bg-white p-8 rounded-lg shadow-md">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">Project Artifacts</h2>
-                
-                <div className="grid md:grid-cols-2 gap-4">
-                  {project.artifacts.map((artifact, index) => (
-                    <a
-                      key={index}
-                      href={artifact.url}
-                      download
-                      onClick={() => handleDownloadTracking(artifact.name)}
-                      className="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors group"
-                    >
-                      <Download className="w-5 h-5 text-blue-600 mr-3 group-hover:text-blue-700" />
-                      <div className="flex-1">
-                        <h4 className="font-medium text-gray-900 group-hover:text-blue-600">
-                          {artifact.name}
-                        </h4>
-                        <p className="text-gray-600 text-sm">{artifact.description}</p>
-                        {artifact.size && (
-                          <p className="text-gray-500 text-xs">{artifact.size}</p>
-                        )}
-                      </div>
-                    </a>
-                  ))}
+            {/* Single Action Button */}
+            <section className="bg-white p-8 rounded-lg shadow-md text-center">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Explore This Project</h2>
+              {project.github_link ? (
+                <a
+                  href={project.github_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-8 py-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg"
+                >
+                  <Github size={20} className="mr-3" />
+                  View on GitHub
+                </a>
+              ) : project.colab_link ? (
+                <a
+                  href={project.colab_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-8 py-4 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 transition-colors shadow-lg"
+                >
+                  <ExternalLink size={20} className="mr-3" />
+                  Open in Colab
+                </a>
+              ) : (
+                <div className="text-gray-500 italic">
+                  Project documentation available upon request
                 </div>
-
-                <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-                  <h4 className="font-medium text-blue-900 mb-2">How to Reproduce</h4>
-                  <ol className="list-decimal list-inside text-blue-800 text-sm space-y-1">
-                    <li>Download the notebook and requirements.txt</li>
-                    <li>Install dependencies: <code className="bg-blue-100 px-1 rounded">pip install -r requirements.txt</code></li>
-                    <li>Run the Jupyter notebook or open in Google Colab</li>
-                    <li>Follow the step-by-step analysis in the notebook</li>
-                  </ol>
-                </div>
-              </section>
-            )}
+              )}
+            </section>
           </div>
 
           {/* Sidebar */}
