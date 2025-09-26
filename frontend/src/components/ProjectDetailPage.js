@@ -280,18 +280,6 @@ const ProjectDetailPage = () => {
                     ))}
                   </div>
                 </div>
-
-                <div>
-                  <h4 className="text-sm font-medium text-gray-700 mb-2">Project Date</h4>
-                  <div className="flex items-center text-gray-600">
-                    <Calendar size={16} className="mr-2" />
-                    {new Date(project.created_date).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric'
-                    })}
-                  </div>
-                </div>
               </div>
             </div>
 
