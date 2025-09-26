@@ -170,6 +170,7 @@ test_plan:
   current_focus:
     - "Remove view code buttons from project detail pages"
     - "Consolidate download/preview buttons"
+    - "Remove testimonials section (What Colleagues Say)"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
