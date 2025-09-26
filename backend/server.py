@@ -239,7 +239,7 @@ async def initialize_portfolio_data():
                 {"name": "SQL Query Portfolio", "type": "pdf", "url": "/downloads/amazon-sql-queries.pdf", "description": "All 20 SQL queries with explanations and results"},
                 {"name": "Management Recommendations", "type": "pdf", "url": "/downloads/amazon-logistics-recommendations.pdf", "description": "Comprehensive analysis and strategic recommendations"}
             ],
-            "github_link": "https://github.com/saikatsaha/amazon-logistics-sql"
+            "github_link": "https://customer-assets.emergentagent.com/job_portfolio-faang/artifacts/9wm4fwd1_SqlProject.pdf"
         },
         {
             "id": str(uuid.uuid4()),
