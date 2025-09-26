@@ -109,7 +109,7 @@ const ContactSection = () => {
                   Connect on LinkedIn →
                 </a>
                 <a
-                  href="https://calendly.com/saikatsaha"
+                  href="https://calendly.com/saikat1327"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:text-blue-700 transition-colors text-sm font-medium"
