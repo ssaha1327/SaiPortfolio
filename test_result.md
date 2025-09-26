@@ -184,6 +184,18 @@ frontend:
         agent: "main"
         comment: "Successfully updated Amazon Logistics project 'github_link' to point to provided PDF (SqlProject.pdf). View Project button now opens PDF in new tab when clicked."
 
+  - task: "Add Tableau link to Credit Risk Analysis and make it featured"
+    implemented: true
+    working: true
+    file: "/app/backend/additional_projects.py, /app/frontend/src/components/ProjectDetailPage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Successfully updated Credit Risk Analysis project: set featured=True, added tableau_link, added hide_view_project=True flag. Modified ProjectDetailPage.js to show Tableau button instead of View Project Details for projects with hide_view_project flag. Button opens Tableau Public dashboard in new tab."
+
 metadata:
   created_by: "main_agent"
   version: "1.0"
