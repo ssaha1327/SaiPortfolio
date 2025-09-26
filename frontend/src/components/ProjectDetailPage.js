@@ -115,31 +115,7 @@ const ProjectDetailPage = () => {
                 {project.subtitle}
               </p>
 
-              <div className="flex flex-wrap gap-4">
-                {project.github_link && (
-                  <a
-                    href={project.github_link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center px-6 py-3 bg-white text-blue-600 font-medium rounded-lg hover:bg-gray-100 transition-colors"
-                  >
-                    <Github size={20} className="mr-2" />
-                    View Code
-                  </a>
-                )}
-
-                {project.colab_link && (
-                  <a
-                    href={project.colab_link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center px-6 py-3 border-2 border-white text-white font-medium rounded-lg hover:bg-white hover:text-blue-600 transition-colors"
-                  >
-                    <ExternalLink size={20} className="mr-2" />
-                    Open in Colab
-                  </a>
-                )}
-              </div>
+              {/* Action buttons removed - consolidated to single button below */}
             </div>
 
             {/* Project Hero Image Placeholder */}
