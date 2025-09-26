@@ -63,7 +63,6 @@ const HomePage = () => {
       <ProjectsSection projects={featuredProjects} />
       <ExperienceSection experience={portfolioData.experience} />
       <SkillsSection skills={portfolioData.skills} />
-      <TestimonialsSection />
       <ResumeSection />
       <ContactSection />
     </div>
