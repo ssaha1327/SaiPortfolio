@@ -261,7 +261,7 @@ async def initialize_portfolio_data():
                 {"name": "Management Reports", "type": "excel", "url": "/downloads/gym-management-reports.xlsx", "description": "Automated reporting system with sales and operational metrics"},
                 {"name": "VBA Source Code", "type": "zip", "url": "/downloads/ironbound-gym-vba.zip", "description": "Complete VBA project files and documentation"}
             ],
-            "github_link": "https://github.com/saikatsaha/ironbound-gym-vba"
+            "github_link": "https://customer-assets.emergentagent.com/job_portfolio-faang/artifacts/xwee05lj_Excel_VBA_Experience.pdf"
         },
         {
             "id": str(uuid.uuid4()),
