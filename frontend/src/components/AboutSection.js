@@ -55,7 +55,7 @@ const AboutSection = ({ about }) => {
             <div className="bg-indigo-50 p-6 rounded-lg text-center">
               <BookOpen className="w-8 h-8 text-indigo-600 mx-auto mb-4" />
               <h3 className="font-semibold text-gray-900 mb-2">MBA Candidate</h3>
-              <p className="text-gray-600 text-sm">Business Analytics Focus</p>
+              <p className="text-gray-600 text-sm">Business Analytics Focus, Supply Chain Management</p>
             </div>
 
             <div className="bg-purple-50 p-6 rounded-lg text-center">
