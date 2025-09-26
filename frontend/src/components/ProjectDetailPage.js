@@ -117,12 +117,20 @@ const ProjectDetailPage = () => {
               {/* Action buttons removed - consolidated to single button below */}
             </div>
 
-            {/* Project Hero Image Placeholder */}
+            {/* Project Hero Image */}
             <div className="relative">
               <div className="w-full h-64 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
-                <div className="text-6xl font-bold text-white/50">
-                  {project.category.charAt(0).toUpperCase()}
-                </div>
+                {project.title && project.title.toLowerCase().includes('amazon') ? (
+                  <img 
+                    src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" 
+                    alt="Amazon Logo" 
+                    className="h-16 w-auto filter brightness-0 invert opacity-80"
+                  />
+                ) : (
+                  <div className="text-6xl font-bold text-white/50">
+                    {project.category.charAt(0).toUpperCase()}
+                  </div>
+                )}
               </div>
             </div>
           </div>
