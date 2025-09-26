@@ -216,7 +216,7 @@ const ProjectDetailPage = () => {
 
             {/* Single Action Button */}
             <section className="bg-white p-8 rounded-lg shadow-md text-center">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Explore This Project</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">View Project Details</h2>
               {project.github_link ? (
                 <a
                   href={project.github_link}
@@ -224,8 +224,8 @@ const ProjectDetailPage = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center px-8 py-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg"
                 >
-                  <Github size={20} className="mr-3" />
-                  View on GitHub
+                  <ExternalLink size={20} className="mr-3" />
+                  View Project
                 </a>
               ) : project.colab_link ? (
                 <a
@@ -235,7 +235,7 @@ const ProjectDetailPage = () => {
                   className="inline-flex items-center px-8 py-4 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 transition-colors shadow-lg"
                 >
                   <ExternalLink size={20} className="mr-3" />
-                  Open in Colab
+                  View Project
                 </a>
               ) : (
                 <div className="text-gray-500 italic">
