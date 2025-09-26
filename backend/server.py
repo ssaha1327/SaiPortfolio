@@ -116,7 +116,7 @@ async def initialize_portfolio_data():
             "portfolio_url": "https://tinyurl.com/saikatport",
             "profile_image": "/images/saikat-profile.jpg"
         },
-        "about": "Data-driven MBA candidate in Supply Chain Management with 4+ years of experience in business analysis, financial modeling, and BI reporting across manufacturing, consulting, and academia. Skilled in Excel (VBA, pivot tables, macros), SQL, Python, Tableau, and Power BI with proven ability to automate workflows, build KPIs, and deliver insights that improve decision-making. Certified Lean Six Sigma Green Belt with expertise in root cause analysis, process improvement, and metric development.",
+        "about": "Data-driven MBA candidate with 4+ years of experience in business analysis, financial modeling, and BI reporting across manufacturing, consulting, and academia. Skilled in Excel (VBA, pivot tables, macros), SQL, Python, Tableau, and Power BI with proven ability to automate workflows, build KPIs, and deliver insights that improve decision-making. Certified Lean Six Sigma Green Belt with expertise in root cause analysis, process improvement, and metric development.",
         "skills": [
             {
                 "category": "Analytics & BI",
