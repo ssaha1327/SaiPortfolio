@@ -53,6 +53,7 @@ additional_projects = [
         "subtitle": "Tableau dashboard identifying high-risk customer segments and optimizing loan policies",
         "category": "visualization",
         "featured": True,
+        "flagship": True,
         "thumbnail_image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxkYXRhJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc1ODgzMDg5MHww&ixlib=rb-4.1.0&q=85",
         "hero_image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxkYXRhJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc1ODgzMDg5MHww&ixlib=rb-4.1.0&q=85",
         "problem": "Financial institution needed to analyze credit risk data to identify factors contributing to loan defaults and optimize risk management policies.",
