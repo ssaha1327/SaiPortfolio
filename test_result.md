@@ -172,6 +172,18 @@ frontend:
         agent: "main"
         comment: "Successfully removed 'Project Date' section from project detail page sidebar. Removed Calendar import and associated date display code. Project info sidebar now shows only Tools & Technologies and Tags sections."
 
+  - task: "Add PDF link to Amazon Logistics project View Project button"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Successfully updated Amazon Logistics project 'github_link' to point to provided PDF (SqlProject.pdf). View Project button now opens PDF in new tab when clicked."
+
 metadata:
   created_by: "main_agent"
   version: "1.0"
