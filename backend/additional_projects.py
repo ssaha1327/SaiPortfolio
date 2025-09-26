@@ -67,7 +67,7 @@ additional_projects = [
             {"name": "Risk Analysis Report", "type": "pdf", "url": "/downloads/credit-risk-report.pdf", "description": "Detailed findings and recommendations"},
             {"name": "Dashboard Screenshots", "type": "screenshot", "url": "/images/credit-dashboard.png", "description": "Key dashboard visualizations"}
         ],
-        "tableau_embed": "https://public.tableau.com/views/CreditRiskAnalysis_Saikat/CREDITRISKANALYSIS?:language=en-US&:display_count=n&:origin=viz_share_link&:embed=true&:showVizHome=no&:toolbar=no",
+        "tableau_embed": "https://public.tableau.com/views/CreditRiskAnalysis_Saikat/CREDITRISKANALYSIS?:embed=yes&:display_count=no&:showVizHome=no&:toolbar=no&:animate_transition=yes&:loadOrderID=0",
         "tableau_link": "https://public.tableau.com/app/profile/saikat.saha6567/viz/CreditRiskAnalysis_Saikat/CREDITRISKANALYSIS",
         "hide_view_project": True
     },
