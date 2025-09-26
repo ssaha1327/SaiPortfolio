@@ -284,7 +284,7 @@ async def initialize_portfolio_data():
                 {"name": "Sample Dataset", "type": "dataset", "url": "/downloads/sample-shipment-data.csv", "description": "Synthetic shipment data for reproduction"},
                 {"name": "Power BI Dashboard", "type": "screenshot", "url": "/images/powerbi-forecast-dashboard.png", "description": "Executive dashboard screenshots"}
             ],
-            "github_link": "https://github.com/saikatsaha/financial-forecasting",
+            "github_link": "https://github.com/ssaha1327/Financial-Forecasting-Market-Analysis",
             "colab_link": "https://colab.research.google.com/github/saikatsaha/financial-forecasting/blob/main/analysis.ipynb",
             "privacy_note": "Original shipment data anonymized for confidentiality. Synthetic dataset provided for reproduction."
         },
