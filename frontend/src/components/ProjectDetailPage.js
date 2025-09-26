@@ -189,18 +189,38 @@ const ProjectDetailPage = () => {
                   <div className="mb-6">
                     <h3 className="text-lg font-semibold text-gray-900 mb-3">Interactive Tableau Dashboard</h3>
                     <div className="relative w-full bg-gray-50 rounded-lg p-4">
+                      <div className="absolute inset-0 flex items-center justify-center bg-gray-100 rounded-lg">
+                        <div className="text-center">
+                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
+                          <p className="text-sm text-gray-500">Loading Tableau Dashboard...</p>
+                        </div>
+                      </div>
                       <iframe
                         src={project.tableau_embed}
-                        className="w-full h-[600px] border-0 rounded-lg"
+                        className="relative z-10 w-full h-[600px] border-0 rounded-lg bg-white"
                         title="Tableau Dashboard"
                         allowFullScreen
                         frameBorder="0"
                         scrolling="no"
+                        onLoad="this.previousElementSibling.style.display='none'"
                       />
                     </div>
-                    <p className="text-sm text-gray-500 mt-2 text-center">
-                      Interactive dashboard - click and explore the visualizations above. If the dashboard doesn't load, <a href={project.tableau_link} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">open it in Tableau Public</a>.
-                    </p>
+                    <div className="mt-3 text-center">
+                      <p className="text-sm text-gray-500 mb-2">
+                        Interactive dashboard - explore the visualizations above
+                      </p>
+                      <p className="text-xs text-gray-400">
+                        If the dashboard doesn't load above, 
+                        <a 
+                          href={project.tableau_link} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="text-blue-600 hover:underline ml-1"
+                        >
+                          click here to open it in Tableau Public
+                        </a>
+                      </p>
+                    </div>
                   </div>
                 )}
 
