@@ -309,7 +309,7 @@ async def initialize_portfolio_data():
                 {"name": "Python OR-Tools Script", "type": "notebook", "url": "/downloads/or-tools-optimization.py", "description": "Python implementation using OR-Tools"},
                 {"name": "Cost Analysis Charts", "type": "screenshot", "url": "/images/cost-optimization-charts.png", "description": "Before/after cost comparison visualizations"}
             ],
-            "github_link": "https://github.com/saikatsaha/supply-chain-optimization"
+            "github_link": "https://github.com/ssaha1327/Supply-Chain-Network-Optimization"
         },
         {
             "id": str(uuid.uuid4()),
