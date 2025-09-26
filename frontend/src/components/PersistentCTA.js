@@ -32,7 +32,7 @@ const PersistentCTA = () => {
           </a>
           
           <a
-            href="https://calendly.com/saikatsaha/15min-chat"
+            href="https://calendly.com/saikat1327"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-4 py-2 bg-green-500 text-white font-medium rounded-lg hover:bg-green-600 transition-colors text-sm"
