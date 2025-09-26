@@ -187,14 +187,18 @@ const ProjectDetailPage = () => {
                 
                 {project.tableau_embed && (
                   <div className="mb-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Tableau Dashboard</h3>
-                    <div className="relative pb-9/16">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Interactive Tableau Dashboard</h3>
+                    <div className="relative w-full">
                       <iframe
                         src={project.tableau_embed}
-                        className="w-full h-96 border border-gray-200 rounded"
+                        className="w-full h-[600px] border border-gray-200 rounded-lg shadow-sm"
                         title="Tableau Dashboard"
+                        allowFullScreen
                       />
                     </div>
+                    <p className="text-sm text-gray-500 mt-2 text-center">
+                      Interactive dashboard - click and explore the visualizations above
+                    </p>
                   </div>
                 )}
 
