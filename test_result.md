@@ -160,6 +160,18 @@ frontend:
         agent: "main"
         comment: "Successfully removed TestimonialsSection import and component from HomePage.js. The 'What Colleagues & Leaders Say' section with all testimonials is now completely removed from the homepage."
 
+  - task: "Remove project dates from all sections"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/ProjectDetailPage.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Successfully removed 'Project Date' section from project detail page sidebar. Removed Calendar import and associated date display code. Project info sidebar now shows only Tools & Technologies and Tags sections."
+
 metadata:
   created_by: "main_agent"
   version: "1.0"
