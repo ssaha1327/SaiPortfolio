@@ -213,35 +213,50 @@ const ProjectDetailPage = () => {
               </section>
             )}
 
-            {/* Single Action Button */}
-            <section className="bg-white p-8 rounded-lg shadow-md text-center">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">View Project Details</h2>
-              {project.github_link ? (
+            {/* Conditional Action Section */}
+            {!project.hide_view_project ? (
+              <section className="bg-white p-8 rounded-lg shadow-md text-center">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">View Project Details</h2>
+                {project.github_link ? (
+                  <a
+                    href={project.github_link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center px-8 py-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg"
+                  >
+                    <ExternalLink size={20} className="mr-3" />
+                    View Project
+                  </a>
+                ) : project.colab_link ? (
+                  <a
+                    href={project.colab_link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center px-8 py-4 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 transition-colors shadow-lg"
+                  >
+                    <ExternalLink size={20} className="mr-3" />
+                    View Project
+                  </a>
+                ) : (
+                  <div className="text-gray-500 italic">
+                    Project documentation available upon request
+                  </div>
+                )}
+              </section>
+            ) : project.tableau_link ? (
+              <section className="bg-white p-8 rounded-lg shadow-md text-center">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">Explore Interactive Dashboard</h2>
                 <a
-                  href={project.github_link}
+                  href={project.tableau_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-8 py-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg"
+                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-orange-500 to-red-600 text-white font-medium rounded-lg hover:from-orange-600 hover:to-red-700 transition-all duration-200 shadow-lg"
                 >
                   <ExternalLink size={20} className="mr-3" />
-                  View Project
+                  View Tableau Dashboard
                 </a>
-              ) : project.colab_link ? (
-                <a
-                  href={project.colab_link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center px-8 py-4 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 transition-colors shadow-lg"
-                >
-                  <ExternalLink size={20} className="mr-3" />
-                  View Project
-                </a>
-              ) : (
-                <div className="text-gray-500 italic">
-                  Project documentation available upon request
-                </div>
-              )}
-            </section>
+              </section>
+            ) : null}
           </div>
 
           {/* Sidebar */}
