@@ -112,7 +112,7 @@ async def initialize_portfolio_data():
             "phone": "+1-804-791-8050",
             "email": "ssaha@wm.edu",
             "linkedin": "https://www.linkedin.com/in/saikat-saha14/",
-            "github": "https://github.com/saikatsaha",
+            "github": "https://github.com/ssaha1327",
             "portfolio_url": "https://tinyurl.com/saikatport",
             "profile_image": "/images/saikat-profile.jpg"
         },
