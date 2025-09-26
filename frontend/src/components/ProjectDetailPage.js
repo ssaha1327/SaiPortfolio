@@ -188,16 +188,18 @@ const ProjectDetailPage = () => {
                 {project.tableau_embed && (
                   <div className="mb-6">
                     <h3 className="text-lg font-semibold text-gray-900 mb-3">Interactive Tableau Dashboard</h3>
-                    <div className="relative w-full">
+                    <div className="relative w-full bg-gray-50 rounded-lg p-4">
                       <iframe
                         src={project.tableau_embed}
-                        className="w-full h-[600px] border border-gray-200 rounded-lg shadow-sm"
+                        className="w-full h-[600px] border-0 rounded-lg"
                         title="Tableau Dashboard"
                         allowFullScreen
+                        frameBorder="0"
+                        scrolling="no"
                       />
                     </div>
                     <p className="text-sm text-gray-500 mt-2 text-center">
-                      Interactive dashboard - click and explore the visualizations above
+                      Interactive dashboard - click and explore the visualizations above. If the dashboard doesn't load, <a href={project.tableau_link} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">open it in Tableau Public</a>.
                     </p>
                   </div>
                 )}
