@@ -24,7 +24,7 @@ additional_projects = [
             {"name": "Sample Transaction Data", "type": "dataset", "url": "/downloads/sample-transactions.csv", "description": "Synthetic transaction dataset for reproduction"},
             {"name": "Fraud Detection Results", "type": "screenshot", "url": "/images/fraud-detection-charts.png", "description": "Fraud pattern analysis visualizations"}
         ],
-        "github_link": "https://github.com/saikatsaha/spark-financial-analysis"
+        "github_link": "https://github.com/ssaha1327/Financial-Transactions-Analysis-with-Apache-and-PY-Spark"
     },
     {
         "id": str(uuid.uuid4()),
