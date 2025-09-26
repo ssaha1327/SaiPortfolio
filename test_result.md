@@ -148,6 +148,18 @@ frontend:
         agent: "testing"
         comment: "PASSED: Single 'View Project' button successfully implemented in dedicated 'View Project Details' section. Button correctly links to GitHub/Colab and opens in new tab. Project Artifacts and Steps to Reproduce sections successfully removed. All existing functionality (Problem Statement, Approach, Outcome, Key Learnings, Project Info sidebar) remains intact. Layout is fully responsive across desktop, tablet, and mobile views. Navigation flows work correctly."
 
+  - task: "Remove testimonials section (What Colleagues Say)"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HomePage.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Successfully removed TestimonialsSection import and component from HomePage.js. The 'What Colleagues & Leaders Say' section with all testimonials is now completely removed from the homepage."
+
 metadata:
   created_by: "main_agent"
   version: "1.0"
