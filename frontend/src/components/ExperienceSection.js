@@ -58,7 +58,7 @@ const ExperienceSection = ({ experience }) => {
                     <ul className="space-y-2 mb-4">
                       {job.description.map((item, i) => (
                         <li key={i} className="flex items-start text-gray-700">
-                          <ChevronRight size={16} className="mr-2 mt-1 text-blue-600 flex-shrink-0" />
+                          <ChevronRight size={16} className="mr-2 mt-0.5 text-blue-600 flex-shrink-0" />
                           <span className="text-sm">{item}</span>
                         </li>
                       ))}
