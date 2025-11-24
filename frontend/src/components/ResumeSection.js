@@ -19,7 +19,7 @@ const ResumeSection = () => {
           {/* Resume Actions */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             <a
-              href="/downloads/saikat-saha-resume.html"
+              href="https://customer-assets.emergentagent.com/job_portfolio-faang/artifacts/9xh8wtir_Resume_SAI.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg"
