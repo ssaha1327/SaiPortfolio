@@ -55,15 +55,17 @@ const ResumeSection = () => {
             {/* Header */}
             <div className="text-center mb-8 pb-6 border-b-2 border-gray-200">
               <h1 className="text-3xl font-bold text-gray-900 mb-2">Saikat Saha</h1>
-              <p className="text-lg text-blue-600 font-medium mb-4">Data-Driven MBA Candidate (Class of 2025)</p>
+              <p className="text-lg text-blue-600 font-medium mb-4">Data & Business Intelligence Analyst | MBA Candidate</p>
               <div className="flex flex-wrap justify-center gap-4 text-gray-600">
-                <span>Reno, NV</span>
+                <span>Atlanta, GA</span>
                 <span>•</span>
                 <span>+1-804-791-8050</span>
                 <span>•</span>
                 <span>ssaha@wm.edu</span>
                 <span>•</span>
                 <a href="https://www.linkedin.com/in/saikat-saha14/" className="text-blue-600 hover:underline">LinkedIn</a>
+                <span>•</span>
+                <a href="https://tinyurl.com/saikat1327port" className="text-blue-600 hover:underline">Portfolio</a>
               </div>
             </div>
 
