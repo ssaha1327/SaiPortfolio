@@ -30,7 +30,7 @@ const ResumeSection = () => {
             </a>
             
             <a
-              href="https://tinyurl.com/saikatport"
+              href="https://tinyurl.com/saikat1327port"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-8 py-3 border-2 border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
