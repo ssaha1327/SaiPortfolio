@@ -145,6 +145,18 @@ async def initialize_portfolio_data():
         ],
         "experience": [
             {
+                "company": "VroomBricks Inc.",
+                "position": "Data & Business Intelligence Analyst",
+                "location": "Hampton, VA",
+                "duration": "Aug 2025 - Present",
+                "description": [
+                    "Built AI-powered admin dashboards (Power BI, Tableau) to track transaction progress, user engagement funnels, and stakeholder responsiveness, reducing deal bottlenecks by identifying delays caused by relocation concierges, attorneys, and lenders",
+                    "Prototyped Agentic AI workflows (Lang Chain, Lang Graph) for automated reminders and predictive deadline management, improving calendar adherence and cutting missed task deadlines by 25%",
+                    "Applied ML models (clustering, forecasting, anomaly detection) on property and transaction data to surface drop-off points, forecast workload peaks, and recommend interventions that improved conversion rates and reduced average transaction completion time"
+                ],
+                "technologies": ["Power BI", "Tableau", "Lang Chain", "Lang Graph", "Machine Learning", "Clustering", "Forecasting", "Anomaly Detection"]
+            },
+            {
                 "company": "Mason School of Business, William & Mary",
                 "position": "Graduate Assistant - Data Analytics & Business Intelligence",
                 "location": "Williamsburg, VA",
