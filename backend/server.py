@@ -119,6 +119,10 @@ async def initialize_portfolio_data():
         "about": "Data-driven MBA candidate with 4+ years of experience in business analysis, financial modeling, and BI reporting across manufacturing, consulting, and academia. Skilled in Excel (VBA, pivot tables, macros), SQL, Python, Tableau, and Power BI with proven ability to automate workflows, build KPIs, and deliver insights that improve decision-making. Certified Lean Six Sigma Green Belt with expertise in root cause analysis, process improvement, and metric development.",
         "skills": [
             {
+                "category": "Agentic AI & GenAI",
+                "skills": ["Agentic AI", "Multi-Agent Systems", "Lang Chain", "Lang Graph", "Retrieval-Augmented Generation (RAG)", "Prompt Engineering", "Vector Databases (Pinecone, FAISS)", "Generative AI (LLMs like GPT-4, Claude, Gemini)"]
+            },
+            {
                 "category": "Analytics & BI",
                 "skills": ["Power BI", "Tableau", "Excel (VBA, Macros, Pivot Tables)", "Statistical Modeling", "Financial Modeling"]
             },
