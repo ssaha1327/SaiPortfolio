@@ -61,6 +61,7 @@ const HomePage = () => {
     <div>
       <HeroSection personalInfo={portfolioData.personal_info} />
       <AboutSection about={portfolioData.about} />
+      <AgenticAISection />
       <ProjectsSection projects={featuredProjects} />
       <ExperienceSection experience={portfolioData.experience} />
       <SkillsSection skills={portfolioData.skills} />
