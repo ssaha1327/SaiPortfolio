@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import HeroSection from './HeroSection';
 import AboutSection from './AboutSection';
+import AgenticAISection from './AgenticAISection';
 import ExperienceSection from './ExperienceSection';
 import ProjectsSection from './ProjectsSection';
 import SkillsSection from './SkillsSection';
