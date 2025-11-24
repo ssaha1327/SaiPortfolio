@@ -108,7 +108,7 @@ async def initialize_portfolio_data():
             "name": "Saikat Saha",
             "title": "Data-Driven MBA Candidate (Class of 2025)",
             "tagline": "Transforming complex data into actionable business insights",
-            "location": "Reno, NV",
+            "location": "Atlanta, GA",
             "phone": "+1-804-791-8050",
             "email": "ssaha@wm.edu",
             "linkedin": "https://www.linkedin.com/in/saikat-saha14/",
