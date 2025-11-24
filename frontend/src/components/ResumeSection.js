@@ -242,23 +242,23 @@ const ResumeSection = () => {
               
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
+                  <h4 className="font-medium text-gray-900 mb-2">Agentic AI & GenAI</h4>
+                  <p className="text-gray-700 text-sm">Multi-Agent Systems, Lang Chain, Lang Graph, Retrieval-Augmented Generation (RAG), Prompt Engineering, Vector Databases (Pinecone, FAISS), Generative AI (LLMs like GPT-4, Claude, Gemini)</p>
+                </div>
+                
+                <div>
                   <h4 className="font-medium text-gray-900 mb-2">Analytics & Programming</h4>
                   <p className="text-gray-700 text-sm">SQL (MySQL, PostgreSQL, SQL Server, BigQuery), Python (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Statsmodels, Prophet, XGBoost)</p>
                 </div>
-                
+
                 <div>
                   <h4 className="font-medium text-gray-900 mb-2">Data Visualization</h4>
                   <p className="text-gray-700 text-sm">Tableau, Power BI, Excel (pivot tables, macros, VBA)</p>
                 </div>
 
                 <div>
-                  <h4 className="font-medium text-gray-900 mb-2">Process Improvement</h4>
-                  <p className="text-gray-700 text-sm">Lean Six Sigma Green Belt, Root Cause Analysis, Value Stream Mapping, DMAIC</p>
-                </div>
-
-                <div>
                   <h4 className="font-medium text-gray-900 mb-2">Certifications</h4>
-                  <p className="text-gray-700 text-sm">Google Data Analytics, SnowFlake, Python, HubSpot, AWS Cloud Practitioner (ongoing)</p>
+                  <p className="text-gray-700 text-sm">Google Data Analytics, SnowFlake, Python, HubSpot, AWS Cloud Practitioner (ongoing), Lean Six Sigma Green Belt</p>
                 </div>
               </div>
             </div>
