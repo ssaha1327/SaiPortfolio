@@ -76,7 +76,7 @@ const HeroSection = ({ personalInfo }) => {
               </button>
               
               <a
-                href="/downloads/saikat-saha-resume.html"
+                href="https://customer-assets.emergentagent.com/job_portfolio-faang/artifacts/9xh8wtir_Resume_SAI.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center px-6 py-3 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-900 transition-colors shadow-lg"
