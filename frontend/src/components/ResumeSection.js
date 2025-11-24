@@ -85,17 +85,18 @@ const ResumeSection = () => {
                 <div>
                   <div className="flex justify-between items-start mb-2">
                     <div>
-                      <h3 className="font-semibold text-gray-900">Graduate Assistant - Data Analytics & Business Intelligence</h3>
-                      <p className="text-blue-600">Mason School of Business, William & Mary</p>
+                      <h3 className="font-semibold text-gray-900">Data & Business Intelligence Analyst</h3>
+                      <p className="text-blue-600">VroomBricks Inc.</p>
                     </div>
                     <div className="text-right text-gray-600 text-sm">
-                      <p>Sep 2024 - May 2025</p>
-                      <p>Williamsburg, VA</p>
+                      <p>Aug 2025 - Present</p>
+                      <p>Hampton, VA</p>
                     </div>
                   </div>
                   <ul className="list-disc list-inside text-gray-700 text-sm space-y-1">
-                    <li>Delivered Excel (VBA, pivot tables, macros) and Python analytics labs for 40+ MBA students, creating reusable templates that improved classroom efficiency by 35%.</li>
-                    <li>Taught students to build Excel-based financial models using linear programming (Solver) to minimize/maximize functions such as cost, revenue, profit, and headcount, enabling adaptive data-driven decision-making.</li>
+                    <li>Built AI-powered admin dashboards (Power BI, Tableau) to track transaction progress, user engagement funnels, and stakeholder responsiveness, reducing deal bottlenecks by identifying delays caused by relocation concierges, attorneys, and lenders.</li>
+                    <li>Prototyped Agentic AI workflows (Lang Chain, Lang Graph) for automated reminders and predictive deadline management, improving calendar adherence and cutting missed task deadlines by 25%.</li>
+                    <li>Applied ML models (clustering, forecasting, anomaly detection) on property and transaction data to surface drop-off points, forecast workload peaks, and recommend interventions that improved conversion rates and reduced average transaction completion time.</li>
                   </ul>
                 </div>
 
@@ -111,8 +112,9 @@ const ResumeSection = () => {
                     </div>
                   </div>
                   <ul className="list-disc list-inside text-gray-700 text-sm space-y-1">
-                    <li>Collaborated with CFO and stakeholders to address a 6-month forecasting lag by integrating external shipment data (FedEx, UPS, Amazon) into Python models (FB Prophet, ARIMA, SARIMAX) with SQL integration, reducing planning errors by 15% and improving inventory allocation.</li>
-                    <li>Automated ETL workflows (Python, SQL Alchemy, Pandas) that transformed sales and supply chain datasets, reducing reporting cycle times by 40% and increasing data reliability.</li>
+                    <li>Forecasting lacked seasonality insights. Engineered machine learning pipelines (Prophet, ARIMA, XGBoost) in Python with SQL-based data extraction from NetSuite, cutting error margin below 15%.</li>
+                    <li>Manual reporting delayed insights. Automated ETL workflows in Python (Pandas, SQL Alchemy) for data cleaning and transformation, reducing reporting cycle time by 40%.</li>
+                    <li>Executives lacked real-time visibility. Designed interactive Power BI dashboards integrating Salesforce & NetSuite, improving supply chain planning and boosting on-time fulfillment by 10%.</li>
                   </ul>
                 </div>
 
@@ -120,7 +122,7 @@ const ResumeSection = () => {
                   <div className="flex justify-between items-start mb-2">
                     <div>
                       <h3 className="font-semibold text-gray-900">Consultant - BI & Product Strategy</h3>
-                      <p className="text-blue-600">Capgemini</p>
+                      <p className="text-blue-600">Capgemini (Hewlett Packard & Kohler Corp, US)</p>
                     </div>
                     <div className="text-right text-gray-600 text-sm">
                       <p>Aug 2021 - Jul 2023</p>
@@ -128,8 +130,8 @@ const ResumeSection = () => {
                     </div>
                   </div>
                   <ul className="list-disc list-inside text-gray-700 text-sm space-y-1">
-                    <li>Designed Tableau dashboards and Excel-based statistical models that provided executives with real-time workforce visibility, improving resource allocation by 15% across HP and Kohler projects.</li>
-                    <li>Implemented Go and Python automation scripts for data processing, achieving 100% reporting accuracy and enabling developers to focus on additional client product requirements.</li>
+                    <li>Executives lacked performance insights. Created Tableau dashboards & Excel-based statistical models, improving workforce allocation decisions by 15%.</li>
+                    <li>Manual processes consumed 15+ hours/week. Implemented Go & Python automation scripts for data processing, achieving 100% reporting accuracy and freeing analysts for strategic analysis.</li>
                   </ul>
                 </div>
 
@@ -137,7 +139,7 @@ const ResumeSection = () => {
                   <div className="flex justify-between items-start mb-2">
                     <div>
                       <h3 className="font-semibold text-gray-900">Sr. Software Engineer</h3>
-                      <p className="text-blue-600">Capgemini</p>
+                      <p className="text-blue-600">Capgemini (Terumo BCT, US)</p>
                     </div>
                     <div className="text-right text-gray-600 text-sm">
                       <p>Sep 2019 - Aug 2021</p>
@@ -145,8 +147,8 @@ const ResumeSection = () => {
                     </div>
                   </div>
                   <ul className="list-disc list-inside text-gray-700 text-sm space-y-1">
-                    <li>Designed and maintained SQL-based backend systems (DDL, stored procedures, query optimization) for healthcare applications, supporting $80K+ client launches and increasing product renewals by 30%.</li>
-                    <li>Automated QA pipelines using Python and Selenium, accelerating release cycles by 50% while ensuring regulatory compliance and maintaining product reliability for Terumo BCT healthcare systems.</li>
+                    <li>Client required healthcare app launches within months. Developed full-stack solutions (.NET, SQL, C#) with automated QA testing in Selenium, enabling $80K+ launches and increasing renewals by 30%.</li>
+                    <li>Manual QA slowed releases. Created automated testing pipelines, cutting release cycles by 50% while ensuring product reliability.</li>
                   </ul>
                 </div>
               </div>
