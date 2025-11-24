@@ -21,7 +21,7 @@ const PersistentCTA = () => {
         
         <div className="flex items-center space-x-3">
           <a
-            href="/downloads/saikat-saha-resume.html"
+            href="https://customer-assets.emergentagent.com/job_portfolio-faang/artifacts/9xh8wtir_Resume_SAI.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-4 py-2 bg-white text-blue-600 font-medium rounded-lg hover:bg-gray-100 transition-colors text-sm"
