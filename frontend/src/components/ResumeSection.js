@@ -183,6 +183,59 @@ const ResumeSection = () => {
               </div>
             </div>
 
+            {/* Key Projects & Research */}
+            <div className="mb-8">
+              <h2 className="text-xl font-bold text-gray-900 mb-4 border-b border-gray-300 pb-2">Key Projects & Research</h2>
+              
+              <div className="space-y-4">
+                <div>
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <h3 className="font-semibold text-gray-900">AnalytIQ - Self-Correcting AI Assistant</h3>
+                      <p className="text-blue-600 text-sm">(Lang Chain + Lang Graph)</p>
+                    </div>
+                    <div className="text-right">
+                      <a 
+                        href="https://huggingface.co/spaces/saikat1327/AnalytIQ_Smart_AgenticAI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 hover:underline text-sm"
+                      >
+                        View Demo
+                      </a>
+                    </div>
+                  </div>
+                  <ul className="list-disc list-inside text-gray-700 text-sm space-y-1">
+                    <li>Built an Agentic AI app that performs RAG-based reasoning with Guardrails and Human-in-the-Loop (HITL) oversight for explainable analytics.</li>
+                    <li>Enabled autonomous data insights and task self-correction, improving decision-support accuracy by 40%.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <h3 className="font-semibold text-gray-900">AI Career Assistant - Interactive Digital Twin</h3>
+                      <p className="text-blue-600 text-sm">(Lang Chain + OpenAI SDK)</p>
+                    </div>
+                    <div className="text-right">
+                      <a 
+                        href="https://huggingface.co/spaces/saikat1327/saikat_career_conversation_ai_agent"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 hover:underline text-sm"
+                      >
+                        Try Assistant
+                      </a>
+                    </div>
+                  </div>
+                  <ul className="list-disc list-inside text-gray-700 text-sm space-y-1">
+                    <li>Built an AI-powered career twin using Lang Chain and OpenAI SDK, enabling real-time conversations about my projects, achievements, and analytics expertise.</li>
+                    <li>Designed to showcase personalized retrieval (RAG), context memory, and natural dialogue orchestration, creating an immersive portfolio experience for recruiters and collaborators.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
             {/* Skills */}
             <div className="mb-8">
               <h2 className="text-xl font-bold text-gray-900 mb-4 border-b border-gray-300 pb-2">Skills & Technical Proficiency</h2>
