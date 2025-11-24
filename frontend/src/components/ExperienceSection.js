@@ -29,7 +29,7 @@ const ExperienceSection = ({ experience }) => {
               >
                 {/* Timeline dot */}
                 <div className="absolute left-4 w-3 h-3 bg-blue-600 rounded-full lg:left-1/2 lg:-ml-1.5">
-                  <div className="w-3 h-3 bg-blue-600 rounded-full animate-ping absolute"></div>
+                  <div className="w-3 h-3 bg-blue-600 rounded-full animate-ping absolute inset-0"></div>
                 </div>
 
                 {/* Content */}
