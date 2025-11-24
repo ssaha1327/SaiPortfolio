@@ -51,7 +51,7 @@ const AgenticAISection = () => {
             <div className="p-6">
               <div className="relative bg-gray-50 rounded-lg overflow-hidden">
                 <iframe 
-                  src="https://huggingface.co/spaces/saikat1327/AnalytIQ_Smart_AgenticAI" 
+                  src="https://saikat1327-analytiq-smart-agenticai.hf.space" 
                   width="100%" 
                   height="820px" 
                   style={{border: 'none', borderRadius: '12px'}}
